@@ -80,7 +80,7 @@ jobs:
           path: .
 
       - name: Download arm ksud
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v6
         with:
           name: ksud-armv7-linux-androideabi
           path: .

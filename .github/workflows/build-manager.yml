@@ -38,7 +38,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -74,13 +74,13 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Download arm64 ksud
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: ksud-aarch64-linux-android
           path: .
 
       - name: Download arm ksud
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           name: ksud-armv7-linux-androideabi
           path: .
@@ -96,7 +96,7 @@ jobs:
         run: ./gradlew clean assembleRelease
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         if: ${{ ( github.event_name != 'pull_request' ) || github.ref_type == 'tag' }}
         with:
           name: manager
